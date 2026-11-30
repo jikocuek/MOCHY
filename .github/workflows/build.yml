@@ -17,6 +17,16 @@ jobs:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+      - name: Bersihkan sisa file versi 1
+        run: |
+          rm -f settings.gradle build.gradle app/build.gradle \
+            app/src/main/assets/index.html app/src/main/java/com/mochy/music/MainActivity.java
+          missing=0
+          for f in settings.gradle.kts build.gradle.kts app/build.gradle.kts gradle.properties \
+            app/src/main/java/com/mochy/music/MainActivity.kt app/src/main/assets/player.html; do
+            if [ ! -f "$f" ]; then echo "::error::File belum diunggah: $f"; missing=1; fi
+          done
+          exit $missing
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
