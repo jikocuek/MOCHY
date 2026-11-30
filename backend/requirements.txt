@@ -1,2 +1,5 @@
-ytmusicapi>=1.12,<2
-requests>=2.31
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+pydantic-settings==2.7.1
+cachetools==5.5.1

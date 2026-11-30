@@ -1,6 +1,8 @@
 .gradle/
-build/
-*.jks
-.env
+.idea/
 local.properties
+**/build/
+*.iml
+.env
 __pycache__/
+.venv/
